@@ -24,7 +24,7 @@ const {
   noindex={noindex}
   nofollow={nofollow}
   openGraph={{
-    basic: { title: ogTitle, type: ogType, image: ogImage },
+    basic: { title: ogTitle, type: ogType, image: new URL(ogImage, Astro.site).href },
   }}
   ,
   extend={{
@@ -55,7 +55,7 @@ const {
       {
         rel: 'sitemap',
         type: 'application/xml',
-        href: '/sitemap.xml',
+        href: '/sitemap-index.xml',
       },
     ],
   }}

@@ -30,7 +30,7 @@ const { prevProject, nextProject, className } = Astro.props;
 
     <div class="mb-4 flex w-full justify-between gap-4 sm:mb-0 sm:w-auto sm:justify-start">
       <a
-        href={`/projekte/${prevProject.slug}`}
+        href={`/projekte/${prevProject.id}`}
         class="btn btn-circle btn-primary flex items-center gap-2"
         title="vorheriges Projekt"
       >
@@ -39,7 +39,7 @@ const { prevProject, nextProject, className } = Astro.props;
       </a>
 
       <a
-        href={`/projekte/${nextProject.slug}`}
+        href={`/projekte/${nextProject.id}`}
         class="btn btn-circle btn-primary flex items-center gap-2"
         title="nächstes Projekt"
       >

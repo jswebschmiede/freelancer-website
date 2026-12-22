@@ -2,8 +2,6 @@
 dist/
 # generated types
 .astro/
-.cursor/
-!.cursor/rules
 
 # dependencies
 node_modules/
