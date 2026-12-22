@@ -1,7 +1,12 @@
 import type { APIRoute } from 'astro';
 import {
-  SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS,
-  FROM_EMAIL, CONTACT_TO_EMAIL,
+  SMTP_HOST,
+  SMTP_PORT,
+  SMTP_SECURE,
+  SMTP_USER,
+  SMTP_PASS,
+  FROM_EMAIL,
+  CONTACT_TO_EMAIL,
 } from 'astro:env/server';
 import nodemailer from 'nodemailer';
 

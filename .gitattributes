@@ -1,0 +1,2 @@
+# Store and check out all text files with LF; binaries are detected automatically
+* text=auto eol=lf
