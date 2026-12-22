@@ -14,7 +14,7 @@ description: Erzeugt aus Stichpunkten eine vollständige MDX-Projektbeschreibung
 
 ## MDX-Schema
 
-Frontmatter-Felder (aus `src/content/config.ts`):
+Frontmatter-Felder (aus `src/content.config.ts`):
 
 | Feld        | Typ                 | Pflicht |
 | ----------- | ------------------- | ------- |
