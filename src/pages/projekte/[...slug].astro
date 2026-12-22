@@ -1,7 +1,7 @@
 ---
 export const prerender = true;
 
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Layout from '@layouts/PageLayout.astro';
 import ProjectNav from '@components/Project/ProjectNav.astro';
@@ -24,7 +24,7 @@ export async function getStaticPaths() {
   allProjects.sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
 
   return allProjects.map((project, index) => ({
-    params: { slug: project.slug },
+    params: { slug: project.id },
     props: {
       project,
       nextProject: allProjects[(index + 1) % numProjects],
@@ -35,7 +35,7 @@ export async function getStaticPaths() {
 
 // 2. When it's time to render, you can get the entry directly from the prop
 const { project, nextProject, prevProject } = Astro.props;
-const { Content } = await project.render();
+const { Content } = await render(project);
 
 const meta = {
   title: project.data.title,
