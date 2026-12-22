@@ -6,12 +6,32 @@ import mdx from '@astrojs/mdx';
 import icon from 'astro-icon';
 import path from 'path';
 
+/** Turns off the on-demand image endpoint in production builds; `astro dev` still needs it. */
+const disableImageEndpoint = {
+    name: 'disable-image-endpoint',
+    hooks: {
+        'astro:config:setup': ({ command, updateConfig }) => {
+            if (command === 'build') {
+                updateConfig({ image: { endpoint: { entrypoint: './src/imageEndpoint.ts' } } });
+            }
+        }
+    }
+};
+
 // https://astro.build/config
 export default defineConfig({
     adapter: node({
         mode: 'standalone'
     }),
-    integrations: [sitemap(), icon(), mdx()],
+    integrations: [sitemap(), icon(), mdx(), disableImageEndpoint],
+    security: {
+        // Hosts the server trusts. Form submissions to any other host are rejected with 403.
+        allowedDomains: [
+            { hostname: 'jswebforge.de' },
+            { hostname: 'www.jswebforge.de' },
+            { hostname: 'localhost' }
+        ]
+    },
     vite: {
         plugins: [tailwindcss()],
         resolve: {
