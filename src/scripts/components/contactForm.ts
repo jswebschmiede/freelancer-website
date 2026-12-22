@@ -139,6 +139,9 @@ export default class ContactForm {
 
     event.preventDefault();
 
+    // Notices from an earlier submission without fetch would contradict the new status.
+    this.form.querySelectorAll('[data-form-notice]').forEach(notice => notice.remove());
+
     const formData = new FormData(this.form);
     this.toggleLoading(true);
     this.updateStatus('idle', 'Nachricht wird gesendet...');

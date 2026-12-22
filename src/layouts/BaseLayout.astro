@@ -31,6 +31,18 @@ const { textDirection = 'ltr', lang = 'en' } = SITE;
 >
   <head>
     <MetaTags {...meta} />
+    <noscript>
+      <style is:inline>
+        #loader {
+          display: none;
+        }
+        .js-fade-on-ready,
+        .reveal-fx {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body class:list={['flex flex-col min-h-screen font-sans antialiased', bodyClass]}>
     <div class="overflow-clip flex flex-col grow">

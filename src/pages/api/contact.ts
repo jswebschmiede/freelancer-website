@@ -59,15 +59,14 @@ function escapeHtml(value: string): string {
 }
 
 /**
- * Builds a redirect response to the contact section.
- * @param {Request} request - Incoming request object.
+ * Builds a redirect response to the matching notice in the contact form.
+ * The homepage is prerendered, so the notice is shown via the URL fragment (CSS :target).
  * @param {'success' | 'error'} status - Result state for UI feedback.
  * @returns {Response} Redirect response.
  */
-function redirectWithStatus(request: Request, status: 'success' | 'error'): Response {
-  const redirectUrl = new URL('/#kontakt', request.url);
-  redirectUrl.searchParams.set('status', status);
-  return Response.redirect(redirectUrl, 303);
+function redirectWithStatus(status: 'success' | 'error'): Response {
+  const target = status === 'success' ? 'anfrage-gesendet' : 'anfrage-fehlgeschlagen';
+  return new Response(null, { status: 303, headers: { Location: `/#${target}` } });
 }
 
 /**
@@ -110,7 +109,7 @@ function createResponse(
     );
   }
 
-  return redirectWithStatus(request, status);
+  return redirectWithStatus(status);
 }
 
 export const POST: APIRoute = async ({ request }) => {

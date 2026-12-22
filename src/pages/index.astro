@@ -23,7 +23,6 @@ const meta = {
   description:
     'Freelance Webentwicklung für Agenturen und Unternehmen. Individuelle WordPress-Themes, Joomla-Templates und performante Websites mit Astro. Zuverlässig, pixelgenau, technisch einwandfrei.',
 };
-const formStatus = Astro.url.searchParams.get('status');
 ---
 
 <PageLayout {meta} bodyClass="home">
@@ -294,23 +293,25 @@ const formStatus = Astro.url.searchParams.get('status');
           />
           <input type="hidden" name="betreff" value="Agentur-Kooperation" />
 
-          <div
-            data-form-status
+          <p
+            id="anfrage-gesendet"
+            data-form-notice
             role="status"
-            aria-live="polite"
-            class:list={[
-              'hidden',
-              'mb-8',
-              formStatus === 'success' && 'alert alert-success',
-              formStatus === 'error' && 'alert alert-error',
-            ]}
+            class="alert alert-success mb-8 hidden scroll-mt-40 target:grid"
           >
-            {formStatus === 'success' && 'Vielen Dank! Ihre Nachricht wurde erfolgreich versendet.'}
-            {
-              formStatus === 'error' &&
-                'Der Versand ist fehlgeschlagen. Bitte versuchen Sie es erneut.'
-            }
-          </div>
+            Vielen Dank! Ihre Nachricht wurde erfolgreich versendet.
+          </p>
+          <p
+            id="anfrage-fehlgeschlagen"
+            data-form-notice
+            role="alert"
+            class="alert alert-error mb-8 hidden scroll-mt-40 target:grid"
+          >
+            Ihre Nachricht konnte nicht versendet werden. Bitte überprüfen Sie Ihre Eingaben und
+            versuchen Sie es erneut.
+          </p>
+
+          <div data-form-status role="status" aria-live="polite" class="mb-8 hidden"></div>
 
           <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <label class="form-control w-full gap-3" for="agentur">
