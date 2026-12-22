@@ -38,11 +38,3 @@ export interface RevealEffectState {
   revealedItems: number[];
   observers: IntersectionObserver[];
 }
-
-export interface CountUpOptions {
-  separator: boolean;
-  duration: number;
-  decimal: boolean;
-  initial: number;
-  delta: number;
-}
