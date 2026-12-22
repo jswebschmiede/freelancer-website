@@ -1,6 +1,6 @@
 # Freelancer Website
 
-Portfolio and service site (jswebforge.de), German-language content. Astro 5 with the Node adapter, Tailwind CSS v4 + daisyUI 5, TypeScript, MDX.
+Portfolio and service site (jswebforge.de), German-language content. Astro 7 with the Node adapter, Tailwind CSS v4 + daisyUI 5, TypeScript, MDX.
 
 ## Commands
 

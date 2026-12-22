@@ -34,6 +34,12 @@ export default defineConfig({
     },
     vite: {
         plugins: [tailwindcss()],
+        build: {
+            // Keeps vendor prefixes such as -webkit-backdrop-filter, which Safari < 18 needs.
+            // Firefox must be >= 121: for browsers without :has(), the minifier rewrites the
+            // daisyUI selectors so that the built-in dark theme overrides the custom one.
+            cssTarget: ['chrome111', 'edge111', 'firefox121', 'safari16.4', 'ios16.4']
+        },
         resolve: {
             alias: {
                 '@styles': path.resolve('./src/styles/components'),
