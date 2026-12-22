@@ -5,7 +5,7 @@ export class FakeLoadMore {
   private container: HTMLElement | null;
 
   constructor() {
-    this.button = document.querySelector('.ajax-load-more')?.parentElement;
+    this.button = document.querySelector('.ajax-load-more')?.parentElement ?? null;
     this.container = document.querySelector('.projects');
     this.items = document.querySelectorAll('.projects > a');
 

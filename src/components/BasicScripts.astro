@@ -26,9 +26,8 @@ import { SITE } from '../config';
     new ObfuscateEmail();
 
     const changeUrl = document.querySelector('.navbar') as HTMLElement | null;
-    const body = document.querySelector('body') as HTMLElement | null;
 
-    if (changeUrl && !body.classList.contains('home')) {
+    if (changeUrl && !document.body.classList.contains('home')) {
       new ChangeUrl(changeUrl);
     }
 
@@ -55,6 +54,7 @@ import { SITE } from '../config';
 
     const ev = el.getAttribute('data-track-event');
     const source = el.getAttribute('data-track-source');
+    if (!ev) return;
 
     Swetrix.track({
       ev,

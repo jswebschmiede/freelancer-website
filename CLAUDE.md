@@ -5,7 +5,8 @@ Portfolio and service site (jswebforge.de), German-language content. Astro 7 wit
 ## Commands
 
 - `pnpm dev`: dev server
-- `pnpm build`: production build, the only automated check (no tests or linter configured)
+- `pnpm check`: type check with `astro check`, also runs in GitHub Actions (`.github/workflows/check.yml`)
+- `pnpm build`: production build (no tests or linter configured)
 - `pnpm exec prettier --write <file>`: format changed files
 
 Use pnpm 10, the version pinned in `Dockerfile`.
