@@ -82,7 +82,7 @@ const { title, className, image, image_alt, href, icon } = Astro.props;
    * Handles the mouse movement over magic cards to create a glow effect
    * using a radial gradient that follows the mouse position
    */
-  const magicCards = document.querySelectorAll('.magic-card');
+  const magicCards = document.querySelectorAll<HTMLElement>('.magic-card');
 
   if (magicCards) {
     magicCards.forEach(card => {

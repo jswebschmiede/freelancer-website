@@ -56,8 +56,9 @@ const Util: UtilFunctions = {
  * Based on CodyHouse reveal effects pattern
  */
 class RevealEffects {
-  private config: RevealEffectConfig;
-  private state: RevealEffectState;
+  // Only assigned when there are elements to animate; methods that use them run only then
+  private config!: RevealEffectConfig;
+  private state!: RevealEffectState;
   private intersectionObserverSupported: boolean;
 
   constructor() {
